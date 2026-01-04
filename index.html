@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVO! en français</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --masculin: #0984e3;
+            --feminin: #e84393;
+            --verbes: #00b894;
+            --expr: #e17055;
+            --bg: #f0f3f7;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: #2d3436;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #a29bfe);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin: 40px 0 20px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px 15px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+
+        .card .fr {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            direction: ltr;
+        }
+
+        .card .ar {
+            font-size: 1rem;
+            color: #747d8c;
+        }
+
+        .card::after {
+            content: '🔊';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.8rem;
+            opacity: 0.3;
+        }
+
+        /* تنسيق الألوان حسب القسم */
+        .sec-masculin .section-header { border-right: 8px solid var(--masculin); color: var(--masculin); }
+        .sec-masculin .fr { color: var(--masculin); }
+        .sec-masculin .card:hover { border-color: var(--masculin); }
+
+        .sec-feminin .section-header { border-right: 8px solid var(--feminin); color: var(--feminin); }
+        .sec-feminin .fr { color: var(--feminin); }
+        .sec-feminin .card:hover { border-color: var(--feminin); }
+
+        .sec-verbes .section-header { border-right: 8px solid var(--verbes); color: var(--verbes); }
+        .sec-verbes .fr { color: var(--verbes); }
+        .sec-verbes .card:hover { border-color: var(--verbes); }
+
+        .sec-expr .section-header { border-right: 8px solid var(--expr); color: var(--expr); }
+        .sec-expr .fr { color: var(--expr); }
+        .sec-expr .card:hover { border-color: var(--expr); }
+
+        /* للهواتف */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .card { padding: 15px 10px; }
+            .card .fr { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>BRAVO! en français</h1>
+    <p>Club @dos plus 1 - 2e semestre -Unité 4 -  leçon 2 Présenter et identifier sa famille</p>
+</header>
+
+<div class="container" id="vocab-container">
+    </div>
+
+<script>
+    const vocabularyData = [
+        {
+            category: "Noms masculins - أسماء مذكرة",
+            id: "sec-masculin",
+            words: [
+                {fr: "un arbre généalogique", ar: "شجرة العائلة"}, {fr: "un fils", ar: "ابن"},
+                {fr: "un membre", ar: "عضو / فرد"}, {fr: "un message", ar: "رسالة"},
+                {fr: "un enfant", ar: "طفل"}, {fr: "un magazine de mode", ar: "مجلة موضة"},
+                {fr: "un mari / un époux", ar: "زوج"}, {fr: "un blog", ar: "مدونة"},
+                {fr: "le physique", ar: "البنية الجسدية"}, {fr: "un hôpital", ar: "مستشفى"},
+                {fr: "un athlète", ar: "رياضي"}, {fr: "un problème", ar: "مشكلة"},
+                {fr: "le visage", ar: "الوجه"}, {fr: "le bruit", ar: "الضوضاء"},
+                {fr: "le corps", ar: "الجسم"}, {fr: "un chat", ar: "قط"},
+                {fr: "un médecin", ar: "طبيب"}, {fr: "un chien", ar: "كلب"},
+                {fr: "un dentiste", ar: "طبيب أسنان"}, {fr: "des traits", ar: "ملامح"},
+                {fr: "un malade", ar: "مريض"}, {fr: "un CDI", ar: "قاعة وسائط"},
+                {fr: "un magazine", ar: "مجلة"}, {fr: "un roman", ar: "رواية"},
+                {fr: "un texte", ar: "نص"}, {fr: "un DVD", ar: "دي في دي"},
+                {fr: "un reportage", ar: "تحقيق صحفي"}, {fr: "un CD", ar: "سي دي"},
+                {fr: "un portable", ar: "موبايل"}, {fr: "un atlas", ar: "أطلس"},
+                {fr: "des devoirs", ar: "واجبات"}, {fr: "un établissement", ar: "مؤسسة"},
+                {fr: "des jeux", ar: "ألعاب"}, {fr: "un emploi du temps", ar: "جدول حصص"},
+                {fr: "le début", ar: "البداية"}, {fr: "un cours", ar: "حصة"},
+                {fr: "le matin", ar: "الصباح"}, {fr: "un goût", ar: "ميل / رغبة"},
+                {fr: "le midi", ar: "الظهر"}, {fr: "un يوم", ar: "un jour"},
+                {fr: "l'après-midi", ar: "بعد الظهر"}, {fr: "un congé", ar: "عطلة"},
+                {fr: "le soir", ar: "المساء"}, {fr: "un rendez-vous", ar: "موعد"},
+                {fr: "le minuit", ar: "منتصف الليل"}, {fr: "un personnage", ar: "شخصية"}
+            ]
+        },
+        {
+            category: "Noms féminins - أسماء مؤنثة",
+            id: "sec-feminin",
+            words: [
+                {fr: "une famille", ar: "أسرة / عائلة"}, {fr: "une barbe", ar: "لحية"},
+                {fr: "une femme", ar: "امرأة / زوجة"}, {fr: "une poupée", ar: "دمية"},
+                {fr: "une épouse", ar: "زوجة"}, {fr: "une peluche", ar: "دبدوب"},
+                {fr: "une fille", ar: "بنت / ابنة"}, {fr: "les vacances", ar: "الأجازة"},
+                {fr: "une enfant", ar: "طفلة"}, {fr: "une douleur", ar: "ألم"},
+                {fr: "la main gauche", ar: "اليد اليسرى"}, {fr: "une taille", ar: "قامة / طول"},
+                {fr: "l'eau", ar: "الماء"}, {fr: "une casquette", ar: "كاسكيت / كاب"},
+                {fr: "des lunettes", ar: "نظارة"}, {fr: "la main droite", ar: "اليد اليمنى"},
+                {fr: "une histoire", ar: "قصة / حكاية"}, {fr: "une traduction", ar: "ترجمة"},
+                {fr: "une encyclopédie", ar: "موسوعة"}, {fr: "une fonction", ar: "وظيفة"},
+                {fr: "une recherche", ar: "بحث"}, {fr: "une information", ar: "معلومة"},
+                {fr: "une vignette", ar: "مربع حوار"}, {fr: "une connexion", ar: "اتصال"},
+                {fr: "une définition", ar: "تعريف"}, {fr: "des publications", ar: "منشورات"},
+                {fr: "une semaine", ar: "أسبوع"}, {fr: "une langue", ar: "لغة"},
+                {fr: "une journée", ar: "فترة النهار"}, {fr: "une activité", ar: "نشاط"},
+                {fr: "une heure", ar: "ساعة"}, {fr: "une musique", ar: "موسيقى"},
+                {fr: "une demi-heure", ar: "نصف ساعة"}, {fr: "la fin", ar: "النهاية"}
+            ]
+        },
+        {
+            category: "Verbes - أفعال",
+            id: "sec-verbes",
+            words: [
+                {fr: "identifier", ar: "يحدد هوية"}, {fr: "donner", ar: "يعطي"},
+                {fr: "présenter", ar: "يقدم"}, {fr: "se composer de", ar: "يتكون من"},
+                {fr: "porter", ar: "يرتدي"}, {fr: "lire", ar: "يقرأ"},
+                {fr: "toucher", ar: "يلمس"}, {fr: "travailler", ar: "يعمل"},
+                {fr: "marcher", ar: "يمشي"}, {fr: "entrer", ar: "يدخل"},
+                {fr: "manger", ar: "يأكل"}, {fr: "voir", ar: "يرى"},
+                {fr: "goûter", ar: "يتذوق"}, {fr: "sentir", ar: "يشم"},
+                {fr: "ouvrir", ar: "يفتح"}, {fr: "attraper", ar: "يمسك"},
+                {fr: "écrire", ar: "يكتب"}, {fr: "prêter", ar: "يسلف"},
+                {fr: "s'amuser", ar: "يتسلى"}, {fr: "chercher", ar: "يبحث"},
+                {fr: "traduire", ar: "يترجم"}, {fr: "trouver", ar: "يجد"},
+                {fr: "répondre", ar: "يجيب"}, {fr: "utiliser", ar: "يستخدم"},
+                {fr: "dessiner", ar: "يرسم"}, {fr: "commencer", ar: "يبدأ"},
+                {fr: "expliquer", ar: "يشرح"}, {fr: "terminer", ar: "ينهي"},
+                {fr: "préférer", ar: "يفضل"}, {fr: "se terminer", ar: "ينتهي"},
+                {fr: "savoir", ar: "يعرف"}, {fr: "exprimer", ar: "يعبر عن"}
+            ]
+        },
+        {
+            category: "Expressions & Adjectifs - تعبيرات وصفات",
+            id: "sec-expr",
+            words: [
+                {fr: "chauve", ar: "أصلع"}, {fr: "un fils unique", ar: "ابن وحيد"},
+                {fr: "curieux", ar: "فضولي"}, {fr: "être composé de", ar: "مكون من"},
+                {fr: "pendant", ar: "خلال"}, {fr: "faire connaissance de", ar: "يتعرف على"},
+                {fr: "Enchanté !", ar: "تشرفنا"}, {fr: "comme", ar: "مثل"},
+                {fr: "physique", ar: "بدني"}, {fr: "roux", ar: "أصهب"},
+                {fr: "mince", ar: "رشيقة"}, {fr: "mignon", ar: "لطيف"},
+                {fr: "rapide", ar: "سريع"}, {fr: "gaucher", ar: "أعسر"},
+                {fr: "maigre", ar: "نحيف"}, {fr: "ou", ar: "أو"},
+                {fr: "châtain", ar: "كستنائي"}, {fr: "ensemble", ar: "معاً"},
+                {fr: "musclé", ar: "مفتول"}, {fr: "avoir mal à", ar: "يشعر بألم"},
+                {fr: "petit", ar: "قصير القامة"}, {fr: "avoir froid", ar: "يشعر بالبرد"},
+                {fr: "grand", ar: "طويل القامة"}, {fr: "pratiqué avec", ar: "تُمارس بـ"},
+                {fr: "court", ar: "قصير"}, {fr: "super dynamique", ar: "نشيط جداً"},
+                {fr: "blond", ar: "أشقر"}, {fr: "hyper grand", ar: "طويل جداً"},
+                {fr: "brun", ar: "قمحي"}, {fr: "trop de", ar: "أكثر من اللازم"},
+                {fr: "longue", ar: "طويل"}, {fr: "Ça me fait mal !", ar: "هذا يؤلمني"},
+                {fr: "grosse", ar: "بدينة"}, {fr: "se diriger vers", ar: "يتوجه نحو"},
+                {fr: "vieille", ar: "عجوز"}, {fr: "plus tard", ar: "فيما بعد"},
+                {fr: "bien sûr !", ar: "بالتأكيد"}, {fr: "en ligne", ar: "على النت"},
+                {fr: "aussi", ar: "أيضاً"}, {fr: "surfer sur Internet", ar: "يتصفح النت"},
+                {fr: "avoir besoin de", ar: "في حاجة إلى"}, {fr: "poser une question", ar: "يسأل سؤال"},
+                {fr: "préféré", ar: "مفضل"}, {fr: "par jour", ar: "يومياً"},
+                {fr: "sauf", ar: "ما عدا"}, {fr: "chaque", ar: "كل"},
+                {fr: "mais", ar: "لكن"}, {fr: "tout", ar: "كل"},
+                {fr: "c'est facile !", ar: "هذا سهل"}, {fr: "pile. juste", ar: "بالضبط"},
+                {fr: "c'est difficile !", ar: "هذا صعب"}, {fr: "par semaine", ar: "أسبوعياً"},
+                {fr: "en avance", ar: "مبكراً"}
+            ]
+        }
+    ];
+
+    const container = document.getElementById('vocab-container');
+
+    // دالة إنشاء البطاقات
+    vocabularyData.forEach(section => {
+        const sectionWrapper = document.createElement('div');
+        sectionWrapper.className = `section-wrapper ${section.id}`;
+        
+        sectionWrapper.innerHTML = `
+            <div class="section-header">
+                <h2>${section.category}</h2>
+            </div>
+            <div class="grid">
+                ${section.words.map(item => `
+                    <div class="card" onclick="speak('${item.fr}')">
+                        <span class="fr">${item.fr}</span>
+                        <span class="ar">${item.ar}</span>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        container.appendChild(sectionWrapper);
+    });
+
+    // دالة النطق الصوتي
+    function speak(text) {
+        // إلغاء أي نطق جاري حالياً
+        window.speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'fr-FR';
+        utterance.rate = 0.9; // سرعة النطق
+        window.speechSynthesis.speak(utterance);
+    }
+</script>
+
+</body>
+</html>
